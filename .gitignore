@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Build output
+dist/
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Database
+data/
+
+# Uploads
+uploads/
+
+# Environment
+.env
+.env.local
+
+# Test files
+*.test.js
+*.spec.js
+
+# Maven
+.mvn/wrapper/*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# H2 database files
+*.mv.db
+*.trace.db

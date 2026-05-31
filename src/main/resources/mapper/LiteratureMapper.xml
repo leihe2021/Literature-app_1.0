@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yuyuan.literature.mapper.LiteratureMapper">
+
+    <select id="selectByQuery" resultType="com.yuyuan.literature.entity.Literature">
+        SELECT id, original_name, file_path, file_size, file_type, content_length,
+               tags, description, reading_guide, status, create_time, update_time, deleted
+        FROM literature
+        WHERE deleted = 0
+        <if test="req.id != null">
+            AND id = #{req.id}
+        </if>
+        <if test="req.keyword != null and req.keyword != ''">
+            AND (
+                original_name LIKE CONCAT('%', #{req.keyword}, '%')
+                OR description LIKE CONCAT('%', #{req.keyword}, '%')
+                OR reading_guide LIKE CONCAT('%', #{req.keyword}, '%')
+                OR tags LIKE CONCAT('%', #{req.keyword}, '%')
+            )
+        </if>
+        <if test="req.tags != null and req.tags != ''">
+            AND tags LIKE CONCAT('%', #{req.tags}, '%')
+        </if>
+        <if test="req.fileType != null and req.fileType != ''">
+            AND file_type = #{req.fileType}
+        </if>
+        <if test="req.status != null and req.status != ''">
+            AND status = CAST(CASE #{req.status}
+                WHEN 'pending' THEN 0
+                WHEN 'completed' THEN 1
+                WHEN 'failed' THEN -1
+                ELSE NULL
+            END AS INTEGER)
+        </if>
+        ORDER BY create_time DESC
+        LIMIT #{req.pageSize} OFFSET #{req.offset}
+    </select>
+
+    <select id="countByQuery" resultType="long">
+        SELECT COUNT(*)
+        FROM literature
+        WHERE deleted = 0
+        <if test="req.id != null">
+            AND id = #{req.id}
+        </if>
+        <if test="req.keyword != null and req.keyword != ''">
+            AND (
+                original_name LIKE CONCAT('%', #{req.keyword}, '%')
+                OR description LIKE CONCAT('%', #{req.keyword}, '%')
+                OR reading_guide LIKE CONCAT('%', #{req.keyword}, '%')
+                OR tags LIKE CONCAT('%', #{req.keyword}, '%')
+            )
+        </if>
+        <if test="req.tags != null and req.tags != ''">
+            AND tags LIKE CONCAT('%', #{req.tags}, '%')
+        </if>
+        <if test="req.fileType != null and req.fileType != ''">
+            AND file_type = #{req.fileType}
+        </if>
+        <if test="req.status != null and req.status != ''">
+            AND status = CAST(CASE #{req.status}
+                WHEN 'pending' THEN 0
+                WHEN 'completed' THEN 1
+                WHEN 'failed' THEN -1
+                ELSE NULL
+            END AS INTEGER)
+        </if>
+    </select>
+
+</mapper>

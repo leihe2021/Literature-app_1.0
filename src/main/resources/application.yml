@@ -1,0 +1,50 @@
+server:
+  port: 8086
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: literature-app
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:./data/literature_assistant;AUTO_RECONNECT=TRUE;MODE=MySQL;INIT=RUNSCRIPT FROM 'classpath:schema.sql'
+    username: sa
+    password:
+  servlet:
+    multipart:
+      max-file-size: 30MB
+      max-request-size: 100MB
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  mapper-locations: classpath:mapper/*.xml
+  global-config:
+    db-config:
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+literature:
+  ai:
+    base-url: https://api.minimax.chat/v1
+    api-key: your-api-key
+    model: MiniMax-Text-01
+    max-tokens: 8000
+    temperature: 0.7
+    timeout: 60000
+  file:
+    upload-path: ./uploads/documents
+    max-file-size: 30MB
+    allowed-extensions: pdf,doc,docx,md,markdown
